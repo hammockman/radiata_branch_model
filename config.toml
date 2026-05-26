@@ -1,0 +1,78 @@
+# ==============================================================================
+# Pinus Radiata Branch Growth Model Configuration Parameters
+# ==============================================================================
+
+[stem]
+# Gompertz height growth asymptote (maximum physical height in meters)
+gompertz_a = 35.0
+
+# Gompertz displacement parameter (scales early growth phase)
+gompertz_b = 3.5
+
+# Gompertz growth rate constant (annual progression rate)
+gompertz_k = 0.1
+
+# Pipe Model Theory cross-sectional area scaling coupling factor
+# (controls stem thickness relative to total active branch cross-sections)
+pipe_eta = 1.8
+
+# Minimum stem diameter at the very tip (meters)
+pipe_d_top = 0.01
+
+[whorl]
+# Target average internodal length between whorls (meters)
+average_internode_length = 0.55
+
+# Age-related branch count multiplier base (expected branches = 3.0 + 0.12 * age)
+branch_lambda_base = 3.0
+branch_lambda_slope = 0.12
+
+# Physical limits of branches per whorl (must be between 1 and 7)
+min_branches_per_whorl = 1
+max_branches_per_whorl = 7
+
+# --- Whorl Annual Production Parameters ---
+# Annual whorls rate is modeled as a decaying Poisson process:
+#   lambda = whorl_lambda_base + whorl_lambda_mult * exp(-whorl_lambda_decay * age)
+whorl_lambda_base = 1.0
+whorl_lambda_mult = 2.0
+whorl_lambda_decay = 0.15
+
+# --- Internodal Length Scaling Parameters ---
+# Age-based vigor modifier:
+#   f_age = clip(internode_age_base - internode_age_slope * age, internode_age_min, internode_age_max)
+internode_age_base = 1.2
+internode_age_slope = 0.008
+internode_age_min = 0.6
+internode_age_max = 1.4
+
+# Height-based vigor modifier:
+#   f_height = clip(internode_height_base - internode_height_slope * (height / gompertz_a), internode_height_min, internode_height_max)
+internode_height_base = 1.0
+internode_height_slope = 0.4
+internode_height_min = 0.4
+internode_height_max = 1.2
+
+[branch_growth]
+# Starting physical dimensions of newly formed branches (meters)
+initial_length = 0.1
+initial_diameter = 0.005
+
+# Maximum base branch elongation rate (meters/year)
+max_rate = 1.2
+
+# Branch age-related growth decline parameter
+alpha_age = 0.08
+
+# Shading-related growth decline parameter (from whorls above)
+beta_shade = 0.12
+
+# Constant relating secondary growth (diameter increment) to branch length
+c_d = 0.005
+
+[mortality]
+# Shading index where probability of branch death is 50%
+m_crit = 7.0
+
+# Slope steepness parameter of the logistic mortality curve
+k_m = 0.8
